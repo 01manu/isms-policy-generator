@@ -1,0 +1,263 @@
+{
+  "organisation": "Your Company GmbH",
+  "policies": [
+    {
+      "id": "POL-001",
+      "title": "Access Control Policy",
+      "purpose": "To ensure that access to information and systems is controlled, monitored, and granted on a need-to-know and least-privilege basis.",
+      "scope": "All employees, contractors, and third parties with access to company systems and data.",
+      "iso_controls": ["A.5.15", "A.5.16", "A.5.17", "A.5.18"],
+      "bsi_controls": ["ORP.4", "ORP.4.A1", "ORP.4.A2", "ORP.4.A3"],
+      "review_cycle": "Annual",
+      "owner": "IT Security Team",
+      "requirements": [
+        {
+          "id": "AC-R1",
+          "requirement": "All user accounts must be created with minimum necessary access rights",
+          "rationale": "Least privilege reduces the impact of compromised accounts",
+          "implementation": "Role-based access control implemented in Active Directory",
+          "iso_ref": "A.5.15",
+          "bsi_ref": "ORP.4.A1",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "AC-R2",
+          "requirement": "Multi-Factor Authentication must be enforced for all user accounts",
+          "rationale": "MFA prevents account takeover even when passwords are compromised",
+          "implementation": "Microsoft Authenticator enforced via Conditional Access policies",
+          "iso_ref": "A.5.17",
+          "bsi_ref": "ORP.4.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "AC-R3",
+          "requirement": "Access rights must be reviewed quarterly by line managers",
+          "rationale": "Regular reviews detect and remove unnecessary access privileges",
+          "implementation": "Quarterly access review campaign via Identity Governance tool",
+          "iso_ref": "A.5.18",
+          "bsi_ref": "ORP.4.A3",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "AC-R4",
+          "requirement": "Privileged accounts must use separate credentials from standard accounts",
+          "rationale": "Separation limits the blast radius of privileged account compromise",
+          "implementation": "Privileged Access Management solution with just-in-time access",
+          "iso_ref": "A.5.18",
+          "bsi_ref": "ORP.4.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "AC-R5",
+          "requirement": "All access requests must be formally approved and documented",
+          "rationale": "Documented approvals provide audit trail for compliance evidence",
+          "implementation": "IT service management ticketing system used for all access requests",
+          "iso_ref": "A.5.16",
+          "bsi_ref": "ORP.4.A1",
+          "priority": "Mandatory"
+        }
+      ]
+    },
+    {
+      "id": "POL-002",
+      "title": "Information Classification Policy",
+      "purpose": "To ensure that information is classified, labelled, and handled appropriately based on its sensitivity and business value.",
+      "scope": "All information assets created, processed, stored, or transmitted by the organisation.",
+      "iso_controls": ["A.5.12", "A.5.13", "A.5.14"],
+      "bsi_controls": ["CON.2", "CON.2.A1", "CON.2.A2"],
+      "review_cycle": "Annual",
+      "owner": "Information Security Officer",
+      "requirements": [
+        {
+          "id": "IC-R1",
+          "requirement": "All information assets must be assigned one of four classification levels: Public, Internal, Confidential, or Secret",
+          "rationale": "Clear classification enables consistent handling and protection decisions",
+          "implementation": "Microsoft Purview Information Protection labels applied to all documents",
+          "iso_ref": "A.5.12",
+          "bsi_ref": "CON.2.A1",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "IC-R2",
+          "requirement": "Confidential and Secret information must be encrypted at rest and in transit",
+          "rationale": "Encryption protects sensitive data from unauthorised disclosure",
+          "implementation": "AES-256 encryption enforced via DLP policies for classified content",
+          "iso_ref": "A.5.13",
+          "bsi_ref": "CON.2.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "IC-R3",
+          "requirement": "Information classification must be reviewed when information is shared externally",
+          "rationale": "External sharing increases exposure risk and requires additional controls",
+          "implementation": "External sharing review checklist completed before any external transmission",
+          "iso_ref": "A.5.14",
+          "bsi_ref": "CON.2.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "IC-R4",
+          "requirement": "All staff must complete information classification training annually",
+          "rationale": "Staff awareness is the first line of defence against mishandling",
+          "implementation": "Annual e-learning module mandatory for all staff via LMS platform",
+          "iso_ref": "A.5.12",
+          "bsi_ref": "CON.2.A1",
+          "priority": "Mandatory"
+        }
+      ]
+    },
+    {
+      "id": "POL-003",
+      "title": "Incident Response Policy",
+      "purpose": "To ensure that information security incidents are identified, reported, assessed, and resolved in a consistent and timely manner.",
+      "scope": "All employees, systems, and third parties operating within or connected to the organisation.",
+      "iso_controls": ["A.5.24", "A.5.25", "A.5.26", "A.5.27"],
+      "bsi_controls": ["DER.2.1", "DER.2.1.A1", "DER.2.1.A2", "DER.2.1.A3"],
+      "review_cycle": "Annual",
+      "owner": "IT Security Team",
+      "requirements": [
+        {
+          "id": "IR-R1",
+          "requirement": "All suspected security incidents must be reported within 1 hour of discovery",
+          "rationale": "Early reporting enables faster containment and reduces business impact",
+          "implementation": "Security incident hotline and email alias available 24/7",
+          "iso_ref": "A.5.24",
+          "bsi_ref": "DER.2.1.A1",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "IR-R2",
+          "requirement": "A documented incident response plan must be maintained and tested annually",
+          "rationale": "Tested plans ensure effective response when incidents occur",
+          "implementation": "Annual tabletop exercise conducted with IT and business stakeholders",
+          "iso_ref": "A.5.26",
+          "bsi_ref": "DER.2.1.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "IR-R3",
+          "requirement": "Data breaches involving personal data must be reported to the supervisory authority within 72 hours",
+          "rationale": "GDPR Article 33 requires mandatory breach notification within 72 hours",
+          "implementation": "GDPR breach notification procedure documented and assigned to DPO",
+          "iso_ref": "A.5.27",
+          "bsi_ref": "DER.2.1.A3",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "IR-R4",
+          "requirement": "All incidents must be logged and post-incident reviews conducted for High severity events",
+          "rationale": "Lessons learned prevent recurrence and improve security posture",
+          "implementation": "Incident log maintained in ITSM tool — post-incident review template used",
+          "iso_ref": "A.5.25",
+          "bsi_ref": "DER.2.1.A2",
+          "priority": "Mandatory"
+        }
+      ]
+    },
+    {
+      "id": "POL-004",
+      "title": "Patch Management Policy",
+      "purpose": "To ensure that all systems and applications are kept up to date with security patches to minimise exposure to known vulnerabilities.",
+      "scope": "All servers, endpoints, network devices, and applications managed by IT.",
+      "iso_controls": ["A.8.8", "A.8.19"],
+      "bsi_controls": ["OPS.1.1.3", "OPS.1.1.3.A1", "OPS.1.1.3.A2"],
+      "review_cycle": "Annual",
+      "owner": "IT Infrastructure Team",
+      "requirements": [
+        {
+          "id": "PM-R1",
+          "requirement": "Critical security patches must be applied within 7 days of release",
+          "rationale": "Critical patches address actively exploited vulnerabilities — delay creates unacceptable risk",
+          "implementation": "WSUS and SCCM configured for automatic critical patch deployment",
+          "iso_ref": "A.8.8",
+          "bsi_ref": "OPS.1.1.3.A1",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "PM-R2",
+          "requirement": "High severity patches must be applied within 30 days of release",
+          "rationale": "High severity patches address significant vulnerabilities requiring timely remediation",
+          "implementation": "Monthly patching window scheduled for high severity patches",
+          "iso_ref": "A.8.8",
+          "bsi_ref": "OPS.1.1.3.A1",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "PM-R3",
+          "requirement": "All systems must be inventoried and patch status tracked centrally",
+          "rationale": "Visibility of patch status is required to identify and prioritise gaps",
+          "implementation": "Asset inventory maintained in CMDB with patch compliance dashboard",
+          "iso_ref": "A.8.19",
+          "bsi_ref": "OPS.1.1.3.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "PM-R4",
+          "requirement": "Patches must be tested in a non-production environment before production deployment",
+          "rationale": "Untested patches can cause system instability and business disruption",
+          "implementation": "Test environment mirrors production — patches validated before rollout",
+          "iso_ref": "A.8.19",
+          "bsi_ref": "OPS.1.1.3.A2",
+          "priority": "Mandatory"
+        }
+      ]
+    },
+    {
+      "id": "POL-005",
+      "title": "Third-Party Risk Management Policy",
+      "purpose": "To ensure that risks introduced by third-party vendors and service providers are identified, assessed, and managed throughout the vendor lifecycle.",
+      "scope": "All third-party vendors, suppliers, and service providers with access to company systems, data, or premises.",
+      "iso_controls": ["A.5.19", "A.5.20", "A.5.21", "A.5.22"],
+      "bsi_controls": ["OPS.2.3", "OPS.2.3.A1", "OPS.2.3.A2", "OPS.2.3.A3"],
+      "review_cycle": "Annual",
+      "owner": "IT Security Team",
+      "requirements": [
+        {
+          "id": "TR-R1",
+          "requirement": "All new vendors must complete a security risk assessment before onboarding",
+          "rationale": "Pre-onboarding assessment identifies risks before they enter the supply chain",
+          "implementation": "Vendor security questionnaire based on ISO 27001 and DORA requirements",
+          "iso_ref": "A.5.19",
+          "bsi_ref": "OPS.2.3.A1",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "TR-R2",
+          "requirement": "Security requirements must be included in all vendor contracts",
+          "rationale": "Contractual obligations provide legal basis for enforcing security standards",
+          "implementation": "Standard security clauses included in all vendor contracts by Legal team",
+          "iso_ref": "A.5.20",
+          "bsi_ref": "OPS.2.3.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "TR-R3",
+          "requirement": "High-risk vendors must be reassessed annually",
+          "rationale": "Vendor risk profiles change over time — regular reassessment maintains current view",
+          "implementation": "Annual vendor review calendar maintained by IT Security team",
+          "iso_ref": "A.5.22",
+          "bsi_ref": "OPS.2.3.A3",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "TR-R4",
+          "requirement": "A register of all third-party processors must be maintained for GDPR compliance",
+          "rationale": "GDPR Article 30 requires records of processing activities including third parties",
+          "implementation": "Third-party register maintained by DPO and reviewed quarterly",
+          "iso_ref": "A.5.21",
+          "bsi_ref": "OPS.2.3.A2",
+          "priority": "Mandatory"
+        },
+        {
+          "id": "TR-R5",
+          "requirement": "DORA ICT third-party risk requirements must be applied to all critical ICT vendors",
+          "rationale": "DORA Article 28 mandates specific due diligence for critical ICT service providers",
+          "implementation": "DORA criticality assessment conducted for all ICT vendors annually",
+          "iso_ref": "A.5.19",
+          "bsi_ref": "OPS.2.3.A1",
+          "priority": "Mandatory"
+        }
+      ]
+    }
+  ]
+}
